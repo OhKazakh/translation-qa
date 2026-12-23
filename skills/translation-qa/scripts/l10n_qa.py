@@ -620,7 +620,7 @@ def load_glossary(path):
 
 
 def _stem_in(term, text):
-    t, x = term.lower(), text.lower()
+    t, x = term.lower().replace("ё", "е"), text.lower().replace("ё", "е")
     if t in x:
         return True
     stem = t[: max(4, len(t) - 2)] if len(t) > 5 else t
@@ -637,6 +637,9 @@ def check_pair(rep, cat, lang, key, s, t, opts, file):
     # Placeholders
     sp, sn = placeholders(s)
     tp, tn = placeholders(t)
+    if not sp and "%" in s.replace("%%", ""):
+        # A bare % in the source means the text is never formatted, so "100%iger" is just text.
+        tp = printf_specs(re.sub(r"(?<=\d)%(?=[^\W\d_]{2})", "", t))
     if "%#@" in s or "%#@" in t:
         sp = tp = None  # String Catalog substitutions: checked in their own sub-keys
     if sp is not None and any(x[1] == "arg" for x in sp + tp):
@@ -651,8 +654,8 @@ def check_pair(rep, cat, lang, key, s, t, opts, file):
             rep.add("critical", "placeholder", cat, lang, key,
                     f"Format specifiers differ: source {fmt_specs(sp)}, target {fmt_specs(tp)}. "
                     "An extra or changed specifier can crash the app or show garbage.", s, t, file)
-        elif missing and plural_cat and b not in ONE_COVERS_MORE:
-            pass  # "one item" without the number is fine where 'one' means exactly 1
+        elif missing and plural_cat and (b != "lv" if plural_cat.group(1) == "zero" else b not in ONE_COVERS_MORE):
+            pass  # "one item" or "no items" is fine where the form means exactly that number
         elif missing:
             rep.add("major", "placeholder-missing", cat, lang, key,
                     f"Target drops {fmt_specs(sorted(sp))[1:-1]} that the source shows"
@@ -712,7 +715,7 @@ def check_pair(rep, cat, lang, key, s, t, opts, file):
             rep.add("minor", "too-long", cat, lang, key,
                     f"Target is {lt / ls:.1f}x the source length ({lt} vs {ls}). "
                     "Check it fits buttons and labels.", s, t, file)
-        elif ls >= 25 and lt < ls * 0.3:
+        elif ls >= 25 and lt < ls * 0.3 and not re.fullmatch(r"[A-Z]{2,5}", t.strip()):  # not an acronym
             rep.add("minor", "too-short", cat, lang, key,
                     f"Target is much shorter than the source ({lt} vs {ls}). Part may be missing.",
                     s, t, file)
@@ -748,13 +751,16 @@ def check_pair(rep, cat, lang, key, s, t, opts, file):
                     s, t, file)
     # Glossary
     regional = {src.lower() for src, glang, _ in opts.glossary if glang == lang}
-    for src_term, glang, targets in opts.glossary:
-        if glang not in ("*", lang, b) or not targets:
-            continue
-        if glang != lang and src_term.lower() in regional:
-            continue  # the row for this exact locale wins
+    rows = [(src, targets) for src, glang, targets in opts.glossary
+            if glang in ("*", lang, b) and targets
+            and (glang == lang or src.lower() not in regional)]  # the row for this exact locale wins
+    for src_term, targets in rows:
         term = r"(?<!\w)" + re.escape(src_term) + r"(?!\w)"
-        if re.search(term, s, re.I):
+        rest = s
+        for longer in {x for x, _ in rows if len(x) > len(src_term) and re.search(term, x, re.I)}:
+            # "bet" inside "free bet" belongs to the longer term
+            rest = re.sub(r"(?<!\w)" + re.escape(longer) + r"(?!\w)", "\uFFFC", rest, flags=re.I)
+        if re.search(term, rest, re.I):
             # "color" left as is must not pass as an inflected "colour"
             left = re.search(term, t, re.I)
             if not any(x.lower() in t.lower() if left else _stem_in(x, t) for x in targets):
@@ -821,7 +827,11 @@ def run_checks(catalogs, opts):
                     continue
                 te = target.get(key)
                 if te is None:
-                    # xcstrings sub-keys (plural/device) are covered by the parent
+                    if not any(x.strip() for x in se.texts()):
+                        continue  # nothing to translate, e.g. the empty key Xcode adds
+                    parent, _, name = key[:-1].rpartition(" {")
+                    if parent in source and parent not in target and f"@{name}@" in (source[parent].value or ""):
+                        continue  # a substitution; its parent string is already reported
                     rep.add("major", "missing", cat, lang, key, "No translation.",
                             (se.texts() or [""])[0], "", file)
                     continue
@@ -837,7 +847,10 @@ def run_checks(catalogs, opts):
                 rule = PLURALS.get(b)
                 if s_pl or s_icu:
                     t_cats = set(t_pl) if t_pl else t_icu
-                    if t_cats is None:
+                    # Where "other" is the only form, one string is enough. Android needs <plurals> anyway.
+                    if t_cats is None and se.plural and rule == _OTHER and not (te.file or "").endswith(".xml"):
+                        check_pair(rep, cat, lang, key, se.plural.get("other") or se.texts()[0], te.value, opts, file)
+                    elif t_cats is None:
                         rep.add("major", "plural", cat, lang, key,
                                 "Source has plural forms, target is a single string.",
                                 se.texts()[0], te.value or "", file)

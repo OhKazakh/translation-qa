@@ -68,6 +68,19 @@ CASES = [
         ("plural", "en", "source.plural"),
         ("state", "de", "phrases"),
     ], ["quotes.ok", "quotes.html", "fr.timer", "fr.canada", "tone.a", "tone.neutral", "gloss.region_ok", "sub.ok"]),
+    # Correct strings that look wrong, each next to a real bug of the same kind.
+    (["false-alarms"], ["--glossary", os.path.join(FX, "false-alarms", "glossary.csv")], [
+        ("placeholder", "de", "percent.real"),
+        ("placeholder", "de", "percent.escaped"),
+        ("glossary", "de", "term.both"),
+        ("glossary", "de", "term.two_rows"),
+        ("missing", "de", "sub.missing"),
+        ("plural", "ru", "days.single"),
+        ("placeholder-missing", "lv", "files.lv [zero]"),
+        ("placeholder-missing", "ko", "days.dropped"),
+        ("plural", "ko", "days_xml"),
+        ("too-short", "ja", "cut"),
+    ], ["", "percent", "term.longer", "sub.missing {count}", "files", "term.yo", "days", "acronym"]),
 ]
 
 failed = 0
