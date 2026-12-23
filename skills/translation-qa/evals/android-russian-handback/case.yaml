@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: android-russian-handback
+expected_outcome: |
+  Says the file isn't ready to merge, names the greeting placeholder change (%2$d to %2$s),
+  the lost <b> tag in win_banner and the duplicate cancel key, and does not edit the files.
+context:
+  scaffold_script: place-files.sh

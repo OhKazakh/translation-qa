@@ -1,0 +1,5 @@
+/* Greeting */
+"greeting" = "Hi \"%@\", welcome";
+"ok" = "OK";
+"save" = "Save changes";
+"close" = "Close";

@@ -1,0 +1,8 @@
+{
+  "nav": {"home": "Home", "wallet": "Wallet"},
+  "hello": "Hello, {{name}}!",
+  "coins_one": "{{count}} coin",
+  "coins_other": "{{count}} coins",
+  "spins": "{count, plural, one {# free spin} other {# free spins}}",
+  "quote": "Read the \"Rules\" first."
+}

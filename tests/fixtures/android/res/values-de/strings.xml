@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Hallo, %1$s! Du hast %2$d Münzen.</string>
+    <string name="win_banner">Du hast <b>%1$s</b> gewonnen!</string>
+    <plurals name="days_left">
+        <item quantity="other">Noch %d Tage</item>
+    </plurals>
+    <string-array name="tabs">
+        <item>Start</item>
+        <item>Spiele</item>
+    </string-array>
+</resources>

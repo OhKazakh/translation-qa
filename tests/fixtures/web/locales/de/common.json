@@ -1,0 +1,7 @@
+{
+  "nav": {"home": "Start", "wallet": "Wallet"},
+  "hello": "Hallo, {{name}}!",
+  "coins_one": "{{count}} Münze",
+  "coins_other": "{{count}} Münzen",
+  "spins": "{count, plural, other {# Freispiele}}"
+}

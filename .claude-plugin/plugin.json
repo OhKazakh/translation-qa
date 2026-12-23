@@ -1,0 +1,8 @@
+{
+  "name": "translation-qa",
+  "version": "0.1.0",
+  "description": "LQA-style checks for app translations: .xcstrings, .strings, Android strings.xml and JSON locales. Placeholders, CLDR plurals, untranslated and wrong-script text, look-alike letters, length, tone, glossary.",
+  "author": { "name": "Danial Baluanov" },
+  "license": "MIT",
+  "keywords": ["localization", "l10n", "i18n", "translation", "xcstrings", "lqa", "ios", "android"]
+}

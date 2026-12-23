@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: xcstrings-release-check
+expected_outcome: |
+  A report that leads with whether the update is safe to ship, lists both critical
+  placeholder problems in German (balance %@ vs %d, sent_to order), the Russian plural
+  and look-alike letter problems, Korean left in English, and treats German informal
+  strings as off-style because the user asked for formal Sie.
+context:
+  scaffold_script: place-files.sh

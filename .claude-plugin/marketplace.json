@@ -1,0 +1,12 @@
+{
+  "name": "baluanov-l10n",
+  "description": "Localization QA tools for app developers",
+  "owner": { "name": "Danial Baluanov" },
+  "plugins": [
+    {
+      "name": "translation-qa",
+      "source": "./",
+      "description": "Check app translation files like a localization QA reviewer: placeholders, plurals, untranslated text, tone and more."
+    }
+  ]
+}

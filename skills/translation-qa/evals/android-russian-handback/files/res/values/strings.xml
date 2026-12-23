@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Spinly</string>
+    <string name="greeting">Hello, %1$s! You have %2$d coins.</string>
+    <string name="win_banner">You won <b>%1$s</b>!</string>
+    <string name="cancel">Cancel</string>
+    <string name="tip">Don\'t miss today\'s spins</string>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string-array name="tabs">
+        <item>Home</item>
+        <item>Games</item>
+    </string-array>
+</resources>
