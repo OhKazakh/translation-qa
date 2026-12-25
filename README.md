@@ -4,7 +4,7 @@ A Claude Code skill that checks app translations the way a localization QA revie
 
 It reads **Xcode String Catalogs (.xcstrings)**, **Apple .strings**, **Android strings.xml** and **JSON locale files** (i18next, ICU, flat or nested), and reports by severity:
 
-- **Critical:** placeholder mismatches that crash `String(format:)` or `getString()` (`%@` → `%d`, missing `{{name}}`, swapped order without `%1$@`)
+- **Critical:** placeholder mismatches that crash `String(format:)` or `getString()` (`%d` → `%@`, missing `{{name}}`, swapped order without `%1$@`)
 - **Major:** missing or empty translations, missing CLDR plural forms (Russian `few`/`many`, Arabic's six forms), untranslated text, Latin text in Korean or Russian, look-alike Latin letters inside Cyrillic words (`бoнус` with a Latin `o`), broken markup, glossary violations, duplicate keys
 - **Minor:** text likely too long for buttons, formal and informal "you" mixed (Sie/du, vous/tu, вы/ты, сіз/сен), French spacing, quotes, whitespace and punctuation, `needs_review` states
 
